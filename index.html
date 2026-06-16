@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VW Sharan Sale Plan</title>
+  <style>
+    :root {
+      --ink: #17201b;
+      --muted: #5e6a62;
+      --paper: #f7f5ef;
+      --panel: #ffffff;
+      --line: #d8d4c7;
+      --green: #1f7a4f;
+      --blue: #255f85;
+      --amber: #b56b16;
+      --red: #9d3d36;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 48px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: 22px;
+      align-items: stretch;
+      margin-bottom: 22px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    .hero, .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .hero {
+      padding: 28px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4vw, 52px);
+      line-height: 1.02;
+      letter-spacing: 0;
+      max-width: 820px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 720px;
+    }
+
+    .vehicle {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .vehicle dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 0;
+    }
+
+    dt {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    dd {
+      margin: 3px 0 0;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h2 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .score {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 108px;
+      height: 36px;
+      border-radius: 6px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+      padding: 0 14px;
+      white-space: nowrap;
+    }
+
+    .score.green { background: var(--green); }
+    .score.blue { background: var(--blue); }
+    .score.amber { background: var(--amber); }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li { margin-top: 8px; }
+
+    .price {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .price-band {
+      border-left: 4px solid var(--green);
+      padding-left: 16px;
+    }
+
+    .price-band strong {
+      display: block;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    .price-band span {
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #eef3ef;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .wide { grid-column: 1 / -1; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .step {
+      background: #faf9f5;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 124px;
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .sources a {
+      color: var(--blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(37, 95, 133, 0.35);
+    }
+
+    .sources a:hover { border-color: var(--blue); }
+
+    .callout {
+      border: 1px solid rgba(157, 61, 54, 0.35);
+      background: #fff8f6;
+      color: #5b2b27;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 860px) {
+      header, .grid, .price, .timeline {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <section class="hero">
+        <p class="eyebrow">Read-only research snapshot - 16 June 2026</p>
+        <h1>Sell the Sharan for a strong price without turning it into a second job.</h1>
+        <p class="lead">Recommended path: establish a dealer floor first, then use TCS Basis or a private AutoScout24 listing to capture the private-market premium. Keep AutoScout24 Direct as the fast fallback.</p>
+      </section>
+
+      <aside class="vehicle panel">
+        <h2>Known vehicle facts</h2>
+        <dl>
+          <div><dt>Model</dt><dd>VW Sharan 2.0 TDI BMT Comfort</dd></div>
+          <div><dt>First registration</dt><dd>01.12.2017</dd></div>
+          <div><dt>Mileage</dt><dd>96'576 km</dd></div>
+          <div><dt>Current issue</dt><dd>No plate currently on vehicle</dd></div>
+        </dl>
+      </aside>
+    </header>
+
+    <section class="price">
+      <div class="panel price-band">
+        <strong>CHF 19'900 to 21'900</strong>
+        <span>Suggested private listing band if condition, service history, equipment, and MFK status are good. Expect negotiation.</span>
+      </div>
+      <div class="panel price-band">
+        <strong>CHF 17'500 to 20'500</strong>
+        <span>Likely realistic private close band. Dealer/instant channels will usually be lower because they need resale margin.</span>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <span class="score green">Best blend</span>
+        <h2>TCS Basis</h2>
+        <ul>
+          <li>Independent inspection, market price, sales documentation, AutoScout24 listing, and valid contract.</li>
+          <li>Good if you want higher price than a dealer bid but less risk than pure DIY.</li>
+          <li>Cost estimate at CHF 20k sale: about CHF 690 if TCS member; about CHF 900 if non-member.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <span class="score blue">Max price</span>
+        <h2>Private AutoScout24</h2>
+        <ul>
+          <li>Highest expected price if photos, service history, and inspection evidence are strong.</li>
+          <li>More calls, negotiation, test-drive coordination, and payment/handover work.</li>
+          <li>Add Anibis or tutti.ch only after the AutoScout listing is polished.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <span class="score amber">Fast fallback</span>
+        <h2>AutoScout24 Direct</h2>
+        <ul>
+          <li>Dealer auction: no private calls, no test drives, no obligation unless you accept.</li>
+          <li>Useful as a floor price and a 24-hour exit path.</li>
+          <li>Do not accept the first low bid before checking the private-market anchor.</li>
+        </ul>
+      </article>
+
+      <article class="panel wide">
+        <h2>Channel Decision</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Expected net price</th>
+              <th>Smoothness</th>
+              <th>When to use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag">Recommended</span> TCS Basis</td>
+              <td>High, after modest fee</td>
+              <td>Medium-high</td>
+              <td>Best default if you want a credible price and a safer process.</td>
+            </tr>
+            <tr>
+              <td>Private AutoScout24 listing</td>
+              <td>Highest</td>
+              <td>Medium-low</td>
+              <td>Use if you can handle buyer screening, calls, and viewings.</td>
+            </tr>
+            <tr>
+              <td>TCS Premium</td>
+              <td>Medium-high after higher fee</td>
+              <td>Highest</td>
+              <td>Use if the no-plate/test-drive/admin burden is not worth your time.</td>
+            </tr>
+            <tr>
+              <td>AutoScout24 Direct / Carooh / instant buyers</td>
+              <td>Medium to lower</td>
+              <td>Very high</td>
+              <td>Use as floor-price discovery and fallback, not first acceptance.</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="panel wide">
+        <h2>Two-Week Execution Plan</h2>
+        <div class="timeline">
+          <div class="step"><b>Day 1</b><p>Collect service book, invoices, second key, tire sets, options list, MFK/control-technique date, and clean the car.</p></div>
+          <div class="step"><b>Day 2</b><p>Get TCS or independent inspection/valuation. This is the trust lever for private buyers.</p></div>
+          <div class="step"><b>Day 3</b><p>Run no-obligation floor checks: AutoScout24 Direct and one Romandie service such as Carooh.</p></div>
+          <div class="step"><b>Days 4-14</b><p>List at CHF 21'900 if the inspection is clean; otherwise CHF 19'900. Take serious offers above the floor plus CHF 2k to 3k.</p></div>
+        </div>
+        <div class="callout">
+          Because the Sharan has no plate right now, do not improvise public-road test drives. Geneva offers short-term plates for 1 to 4 days with required documents and a CHF 500 deposit; otherwise use TCS, dealer plates, or buyer-arranged registration for movement.
+        </div>
+      </article>
+
+      <article class="panel wide sources">
+        <h2>Sources Used</h2>
+        <ul>
+          <li><a href="https://www.comparis.ch/carfinder/marktplatz/vw/sharan/2017">Comparis VW Sharan 2017 market listings</a></li>
+          <li><a href="https://www.autoscout24.ch/en/d/vw-sharan-20-tdi-bmt-comfortline-dsg-20377014">AutoScout24 comparable Comfortline DSG listing</a></li>
+          <li><a href="https://www.autouncle.ch/de-ch/gebrauchtwagen/VW/Sharan/in/Z%C3%BCrich">AutoUncle Sharan price examples</a></li>
+          <li><a href="https://www.tcs.ch/de/kurse-fahrzeugchecks/fahrzeugkontrollen/auto-verkaufen.php">TCS professional car sale service and fees</a></li>
+          <li><a href="https://www.autoscout24.ch/de/direct">AutoScout24 Direct dealer auction</a></li>
+          <li><a href="https://www.ge.ch/vendre-son-vehicule">Geneva OCV rules for selling a vehicle</a></li>
+          <li><a href="https://www.ge.ch/plaques/obtenir-plaques-immatriculation">Geneva short-term plates</a></li>
+          <li><a href="https://fr.comparis.ch/carfinder/autokaufen/kaufvertrag">Comparis sale contract checklist</a></li>
+          <li><a href="https://www.axa.ch/fr/privatkunden/blog/en-deplacement/voyages-et-loisirs/contrat-vente-vehicule-occasion.html">AXA private sale contract and defect/warranty guidance</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
